@@ -1,0 +1,91 @@
+{
+  "version": "0.1.0",
+  "status": "definitions; no queue runtime deployed",
+  "workflows": [
+    {
+      "name": "editorial",
+      "states": [
+        "brief",
+        "draft",
+        "review",
+        "approved"
+      ],
+      "approval": "revision hash",
+      "on_edit": "invalidate approval"
+    },
+    {
+      "name": "ingest",
+      "states": [
+        "signed_upload",
+        "quarantine",
+        "metadata_check",
+        "checksum",
+        "antivirus",
+        "ffprobe",
+        "verified",
+        "immutable_promotion"
+      ],
+      "retry": {
+        "max_attempts": 3,
+        "backoff": "exponential+jitter"
+      },
+      "failure": "reject asset; release reservation",
+      "status": "signed upload and completion source; scanner pipeline pending"
+    },
+    {
+      "name": "publish",
+      "states": [
+        "validate_current_revision",
+        "check_verified_media",
+        "check_entitlements",
+        "approve",
+        "schedule_or_publish",
+        "emit_rss",
+        "invalidate_cdn",
+        "directory_status"
+      ],
+      "status": "core RSS visibility source; entitlements/outbox/CDN not connected"
+    },
+    {
+      "name": "transcribe",
+      "requires": [
+        "consent",
+        "verified_audio",
+        "quota_reservation",
+        "provider_key"
+      ],
+      "states": [
+        "queue",
+        "transcribe",
+        "diarize",
+        "human_review",
+        "export_captions"
+      ],
+      "status": "planned"
+    },
+    {
+      "name": "billing",
+      "states": [
+        "signed_event",
+        "dedupe",
+        "persist",
+        "enqueue",
+        "reconcile_provider",
+        "update_entitlement",
+        "audit"
+      ],
+      "status": "planned"
+    },
+    {
+      "name": "marketing",
+      "states": [
+        "draft",
+        "approve",
+        "authorized_destination",
+        "publish",
+        "record_remote_id"
+      ],
+      "status": "draft assistance; external posting planned"
+    }
+  ]
+}

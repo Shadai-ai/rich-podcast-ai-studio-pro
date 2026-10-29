@@ -1,0 +1,78 @@
+{
+  "implemented_openapi": "GET /openapi.json from FastAPI",
+  "auth": "OIDC access token + verified tenant membership",
+  "planned": [
+    {
+      "method": "POST",
+      "path": "/v1/feeds/import",
+      "scope": "feeds:write",
+      "status": "not implemented"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/feeds/{id}/redirect",
+      "scope": "feeds:write",
+      "status": "not implemented"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/feeds/{id}/private-tokens",
+      "scope": "feeds:write",
+      "status": "not implemented"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/private-tokens/{id}",
+      "scope": "feeds:write",
+      "status": "not implemented"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/billing/checkout",
+      "scope": "billing:write",
+      "status": "not implemented"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/billing/portal",
+      "scope": "billing:write",
+      "status": "not implemented"
+    },
+    {
+      "method": "POST",
+      "path": "/webhooks/billing",
+      "scope": "provider signature",
+      "status": "not implemented"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/transcriptions",
+      "scope": "processing:write",
+      "status": "not implemented"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/jobs/{id}",
+      "scope": "processing:read",
+      "status": "not implemented"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/metrics/import",
+      "scope": "analytics:write",
+      "status": "not implemented"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/account/export",
+      "scope": "export:write",
+      "status": "not implemented"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/account",
+      "scope": "owner",
+      "status": "not implemented"
+    }
+  ]
+}
