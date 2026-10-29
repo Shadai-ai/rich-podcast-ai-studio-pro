@@ -1,0 +1,7 @@
+# 04. Database Schema
+
+See `saas/schema.sql` for normalized target DDL with tenant-scoped foreign keys and row-level policy examples. Core runtime tables (`projects`, `episodes`, `assets`, `members`, `audit`) are created explicitly via `python main.py`; do not confuse these with a completed production migration system.
+
+Production entities: organizations, users, memberships, shows, seasons, episodes, episode_revisions, scripts, guests, episode_guests, consents, recording_sessions, session_notes, assets, asset_versions, transcripts, transcript_segments, chapters, approvals, feeds, feed_redirects, private_feed_tokens, directory_submissions, jobs, outbox, plans, subscriptions, invoices, webhook_events, usage_reservations, usage_ledger, campaigns, campaign_links, raw_delivery_events, metric_aggregates, audit_events, export_jobs, deletion_jobs and retention_policies.
+
+Invariants: tenant-scoped composite references; one GUID per episode forever; imported GUIDs retained; published enclosure object immutable; checksum and size verified; approve revision hash; unique provider event ID; usage reservation idempotency key; integer byte/token/currency amounts; timestamps UTC with timezone; original IANA timezone preserved for schedule display. Tenant cannot change immutable owner references. Analytics aggregates retain method/version/source and time window. PII inventory and retention class required per table.

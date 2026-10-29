@@ -1,0 +1,11 @@
+# 05. API Endpoint Specifications
+
+Machine-readable implemented API comes from FastAPI `/openapi.json`; `/docs` provides exploration. `saas/api-contract.json` distinguishes implemented and planned endpoints. All protected endpoints require Bearer platform OIDC access token and `X-Tenant-ID`, verified against membership. Public feed has no bearer token. Error contract: 401 invalid token, 403 denied role, 404 absent or foreign object, 409 revision conflict/state violation, 422 validation, 503 unconfigured infrastructure.
+
+Implemented source: GET /health, GET /v1/capabilities; GET/POST /v1/projects; GET/POST /v1/projects/{id}/episodes; PUT /v1/episodes/{id}?version=N; POST /v1/episodes/{id}/approve|publish|unpublish with version; POST /v1/projects/{id}/uploads; POST /v1/assets/{id}/complete; GET /feeds/{id}.xml; GET /v1/projects/{id}/analytics; GET /v1/export.
+
+Create show request: title, description, HTTPS website/artwork, author, language, explicit, category. Episode: title, description, script, optional verified asset_id, rights and consent attestations. Publish: version and optional timezone-aware at. GUID is server-generated and cannot be supplied by client. Publish after approval; any edit resets draft approval. Feed computes visibility at request time, not by a pretend scheduled worker. A scheduled future episode currently has stored published state but is invisible until its time; dashboard labels this as scheduled.
+
+Upload contract: requested MIME audio/mpeg or audio/mp4 and exact bytes ≤500 MiB; signed POST expires in 300 seconds and binds MIME/size. Completion checks provider HEAD then marks awaiting_scan. A trusted worker must verify content/checksum and promote to immutable published storage before asset can attach. No client-controlled verified state. This is intentionally not a complete functioning upload-to-publish pipeline until scanner is deployed.
+
+Planned API: cursor pagination, idempotency keys on create and publish, durable scheduled outbox; feeds import/redirect/private token management; transcripts, jobs, guests, campaigns; subscription checkout/portal/webhook; tenant invitations; metrics ingestion; deletion/export jobs. Use 202+job_id for long operations and bounded retries. Feature-disabled routes must return explicit capability-unavailable responses, never fabricated success.

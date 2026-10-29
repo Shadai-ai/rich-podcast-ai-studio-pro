@@ -1,0 +1,15 @@
+# 11. Security and Compliance Checklist
+
+Commercial release gates, all pending unless explicitly marked by test evidence:
+
+- Tenant isolation: membership on every route; tenant-scoped foreign keys and PostgreSQL RLS with SET LOCAL app.tenant_id in request transaction. Runtime DB role non-owner/no BYPASSRLS; cross-tenant negative tests. Core has application filtering, not RLS deployment.
+- OAuth/OIDC: platform issuer/audience checks; authorization code + PKCE; state/nonce; secure token rotation, encrypted server-side refresh tokens; least-privilege integration scopes and consent revocation. No bearer tokens in URLs/logs.
+- Uploads: short-lived signed policy, exact size/type, private quarantine, checksum verification, media sniffing, antivirus, resource-limited FFprobe/FFmpeg with no arbitrary network access; immutable public promotion after approval. Core completion intentionally stops at awaiting_scan; trusted scanner CLI source is included, but its AV/FFprobe/storage integration is untested.
+- Secrets: managed secret store, KMS envelope encryption for integration tokens, rotation and audit; S3 origin private; CDN public content only. Rate limit by identity/IP/tenant, request and job limits, WAF and spending caps.
+- Audit: append-only actor/tenant/action/object/version/time; redact scripts, private feed tokens and secrets. Core writes audit mutations; tamper-resistant remote retention and audit-reading UI pending.
+- Backup/DR: proposed PostgreSQL PITR RPO ≤15 minutes, RTO ≤4 hours; daily object inventories/versioning and encrypted backup; monthly restore drill with measured evidence. Targets are not currently guaranteed. Document CDN/domain failover and emergency feed continuity.
+- Retention: configurable raw audio/transcript/analytics retention, consent scope/expiry, export before deletion, tenant closure cooling-off. Purge private caches, derivatives, integration tokens and indexes; delete backups by retention cycle and prevent restoration resurrection. Explain public-directory caches may persist.
+- UAE review: qualified counsel reviews applicability of Federal Decree-Law No.45/2021 on Personal Data Protection, relevant exclusions/free-zone regimes, cross-border processing, data subject rights, notices/consent, breach handling, processor contracts, media activity licensing, consumer terms, payment/tax obligations and subscription auto-renewal terms. No assertion of legal compliance or automatic UAE residency. Recording/voice processing consent and guest-release records required.
+- Commercial trust: privacy policy, terms, subprocessors, support/SLA policy and incident contacts before payment launch; copyright takedown and abuse process. Independent penetration test, dependency scanning, accessible account export/deletion and verified payment sandbox required.
+
+Official legislation: https://uaelegislation.gov.ae/ar/legislations/1972. Current legal applicability and implementation decisions require jurisdiction-specific review; this checklist is engineering guidance.
